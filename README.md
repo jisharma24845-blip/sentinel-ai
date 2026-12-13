@@ -49,7 +49,7 @@ Sentinel AI is a mobile security assistance prototype.
 \- Advanced link analysis
 
 \- Android application integration
-
+gunicorn
 
 
 \## Project Type
