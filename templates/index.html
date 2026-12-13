@@ -1,0 +1,590 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sentinel AI | Mobile Security</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #08111f;
+    color: white;
+    padding: 25px;
+}
+
+header {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px 0 30px;
+}
+
+.logo {
+    color: #42d9ff;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+header p {
+    color: #9aabc2;
+    margin-top: 8px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.hero {
+    background: linear-gradient(120deg, #102d50, #123d65);
+    padding: 30px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+    border: 1px solid #245078;
+}
+
+.hero h1 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #c4d8ec;
+    line-height: 1.6;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #111e30;
+    border: 1px solid #263b56;
+    border-radius: 16px;
+    padding: 23px;
+}
+
+.card h2 {
+    color: #42d9ff;
+    margin-bottom: 12px;
+    font-size: 21px;
+}
+
+.card p {
+    color: #a9b8cc;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+textarea, input {
+    width: 100%;
+    background: #081525;
+    border: 1px solid #344c68;
+    color: white;
+    padding: 13px;
+    border-radius: 9px;
+    margin: 8px 0 12px;
+    font-size: 14px;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+button {
+    background: #087fae;
+    color: white;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+    margin-top: 5px;
+}
+
+button:hover {
+    background: #0ba4d8;
+}
+
+.result {
+    margin-top: 15px;
+    padding: 13px;
+    border-radius: 9px;
+    background: #1a2b40;
+    color: #d7e9fb;
+    line-height: 1.6;
+    display: none;
+}
+
+.permission {
+    display: block;
+    margin: 12px 0;
+    color: #d4deeb;
+}
+
+.permission input {
+    width: auto;
+    margin-right: 8px;
+}
+
+footer {
+    text-align: center;
+    color: #8193aa;
+    margin: 30px auto 10px;
+    max-width: 1100px;
+    font-size: 13px;
+}
+
+.risk-badge {
+    display: inline-block;
+    padding: 9px 18px;
+    border-radius: 20px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.risk-low {
+    background: #14532d;
+    color: #86efac;
+}
+
+.risk-medium {
+    background: #78350f;
+    color: #fde68a;
+}
+
+.risk-high {
+    background: #7f1d1d;
+    color: #fecaca;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🛡 SENTINEL AI</div>
+    <p>Intelligent Mobile Security System</p>
+</header>
+
+<div class="container">
+
+    <section class="hero">
+        <h1>Your Digital Safety Starts Here.</h1>
+        <p>
+            Analyze suspicious messages, check website links
+            and understand app permission risks using Sentinel AI.
+        </p>
+    </section>
+
+    <div class="grid">
+
+        <section class="card">
+            <h2>📩 Message Intelligence</h2>
+            <p>Check a suspicious SMS or message for warning signs.</p>
+
+            <textarea id="message"
+            placeholder="Paste your suspicious message here..."></textarea>
+
+            <button onclick="scanMessage()">Analyze Message</button>
+            <div class="result" id="messageResult"></div>
+        </section>
+
+        <section class="card">
+            <h2>🔗 Link Intelligence</h2>
+            <p>Check a website address for common suspicious indicators.</p>
+
+            <input id="url" type="text"
+            placeholder="Paste website URL here...">
+
+            <button onclick="scanLink()">Analyze Link</button>
+            <div class="result" id="linkResult"></div>
+        </section>
+
+        <section class="card">
+            <h2>📱 App Permission Checker</h2>
+            <p>Select the permissions requested by an app.</p>
+
+<select id="appPurpose">
+    <option value="">Select App Purpose</option>
+    <option value="calculator">Calculator</option>
+    <option value="camera">Camera App</option>
+    <option value="maps">Maps App</option>
+    <option value="messaging">Messaging App</option>
+    <option value="social">Social Media App</option>
+</select>
+            <label class="permission">
+                <input type="checkbox" class="perm"> Contacts
+            </label>
+
+            <label class="permission">
+                <input type="checkbox" class="perm"> Location
+            </label>
+
+            <label class="permission">
+                <input type="checkbox" class="perm"> Microphone
+            </label>
+
+            <label class="permission">
+                <input type="checkbox" class="perm"> SMS
+            </label>
+
+            <label class="permission">
+                <input type="checkbox" class="perm"> Camera
+            </label>
+
+            <label class="permission">
+                <input type="checkbox" class="perm"> Accessibility
+            </label>
+
+            <button onclick="scanPermissions()">Check Permissions</button>
+            <div class="result" id="permissionResult"></div>
+        </section>
+
+    </div>
+</div>
+
+<div class="container">
+    <section class="card" style="margin-top:20px;">
+        <h2>🧠 Combined Risk Report</h2>
+        <p>Combine warning signs from messages, links and app permissions.</p>
+
+        <button onclick="generateRiskReport()">
+            Generate Combined Report
+        </button><button onclick="resetAll()" style="background:#46566b;">
+    Clear / Reset
+</button>
+
+        <div class="result" id="combinedResult"></div>
+    </section>
+</div>
+<footer>
+    Sentinel AI | Hackathon Prototype<br>
+    This demo uses basic indicators. It does not guarantee fraud detection
+    or scan your entire phone.
+</footer>
+
+<script>
+function showResult(id, html) {
+    const box = document.getElementById(id);
+    box.innerHTML = html;
+    box.style.display = "block";
+}
+
+function scanMessage() {
+    const message = document.getElementById("message").value.trim();
+
+    if (!message) {
+        showResult("messageResult", "Please enter a message first.");
+        return;
+    }
+
+    const text = message.toLowerCase();
+    const warnings = [];
+
+    if (/urgent|immediately|act now|account blocked|suspended/.test(text))
+        warnings.push("Urgent or threatening language detected.");
+
+    if (/otp|password|pin|cvv/.test(text))
+        warnings.push("The message mentions sensitive credentials.");
+
+    if (/click here|verify now|claim prize|won a prize/.test(text))
+        warnings.push("Potentially deceptive call to action detected.");
+
+    if (/https?:\/\/|www\./.test(text))
+        warnings.push("The message contains a web link.");
+
+    if (warnings.length > 0) {
+        showResult("messageResult",
+            "<b>⚠ Warning signs found</b><br>" +
+            warnings.map(x => "• " + x).join("<br>") +
+            "<br><br>Review this message carefully. These signs do not prove fraud."
+        );
+    } else {
+        showResult("messageResult",
+            "No basic warning indicators detected. This does not guarantee the message is safe."
+        );
+    }
+}
+
+function scanLink() {
+    const value = document.getElementById("url").value.trim();
+
+    if (!value) {
+        showResult("linkResult", "Please enter a website address.");
+        return;
+    }
+
+    let link = value;
+    if (!/^https?:\/\//i.test(link)) {
+        link = "https://" + link;
+    }
+
+    try {
+        const parsed = new URL(link);
+        const warnings = [];
+
+        if (parsed.protocol !== "https:")
+            warnings.push("The link does not use HTTPS.");
+
+        if (/^\d{1,3}(\.\d{1,3}){3}$/.test(parsed.hostname))
+            warnings.push("The address uses an IP address instead of a domain name.");
+
+        if (/(bit\.ly|tinyurl\.com|t\.co|is\.gd)$/i.test(parsed.hostname))
+            warnings.push("A URL-shortening service is being used.");
+
+        if (/(login|verify|gift|free|prize|banking)/i.test(parsed.href))
+            warnings.push("The URL contains words sometimes used in deceptive links.");
+
+        if (warnings.length > 0) {
+            showResult("linkResult",
+                "<b>⚠ Review these indicators</b><br>" +
+                warnings.map(x => "• " + x).join("<br>") +
+                "<br><br>Do not enter passwords or OTPs until you verify the website independently."
+            );
+        } else {
+            showResult("linkResult",
+                "No basic warning indicators detected. This does not prove the link is safe."
+            );
+        }
+    } catch (error) {
+        showResult("linkResult", "Please enter a valid website address.");
+    }
+}
+
+function scanPermissions() {
+    const purpose = document.getElementById("appPurpose").value;
+
+    const selected = [...document.querySelectorAll(".perm:checked")]
+        .map(item => item.parentElement.textContent.trim());
+
+    if (!purpose) {
+        showResult("permissionResult", "Please select an App Purpose first.");
+        return;
+    }
+
+    if (selected.length === 0) {
+        showResult("permissionResult", "Please select at least one permission.");
+        return;
+    }
+
+    const profiles = {
+        calculator: {
+            name: "Calculator",
+            core: [],
+            optional: []
+        },
+        camera: {
+            name: "Camera",
+            core: ["Camera"],
+            optional: ["Microphone"]
+        },
+        maps: {
+            name: "Maps",
+            core: ["Location"],
+            optional: ["Camera"]
+        },
+        messaging: {
+            name: "Messaging",
+            core: ["Contacts", "SMS"],
+            optional: ["Microphone", "Camera", "Location"]
+        },
+        social: {
+            name: "Social Media",
+            core: ["Camera"],
+            optional: ["Microphone", "Location", "Contacts"]
+        }
+    };
+
+    const profile = profiles[purpose];
+
+    const relevant = selected.filter(p => profile.core.includes(p));
+    const optional = selected.filter(p => profile.optional.includes(p));
+    const review = selected.filter(p =>
+        !profile.core.includes(p) &&
+        !profile.optional.includes(p)
+    );
+
+    let report = `<b>${profile.name} Permission Review</b><br>`;
+
+    if (relevant.length)
+        report += "Potentially relevant: " + relevant.join(", ") + "<br>";
+
+    if (optional.length)
+        report += "May be needed for extra features: " + optional.join(", ") + "<br>";
+
+    if (review.length)
+        report += "Review carefully: " + review.join(", ") + "<br>";
+
+    report += "<br>These are general guidelines, not proof that an app is safe or unsafe.";
+
+    showResult("permissionResult", report);
+}
+function generateRiskReport() {
+    const message = document.getElementById("message").value.toLowerCase().trim();
+    const urlValue = document.getElementById("url").value.trim();
+    const purpose = document.getElementById("appPurpose").value;
+
+    const selected = [...document.querySelectorAll(".perm:checked")]
+        .map(item => item.parentElement.textContent.trim());
+
+    const messageSignals = [];
+    const linkSignals = [];
+    const permissionReview = [];
+
+    // Message analysis
+    if (/urgent|immediately|act now|account blocked|suspended/.test(message))
+        messageSignals.push("Urgent or threatening language");
+
+    if (/otp|password|pin|cvv/.test(message))
+        messageSignals.push("Sensitive credentials mentioned");
+
+    if (/click here|verify now|claim prize|won a prize/.test(message))
+        messageSignals.push("Potentially deceptive call to action");
+
+    // Link analysis
+    if (urlValue) {
+        let link = urlValue;
+
+        if (!/^https?:\/\//i.test(link))
+            link = "https://" + link;
+
+        try {
+            const parsed = new URL(link);
+
+            if (parsed.protocol !== "https:")
+                linkSignals.push("Link does not use HTTPS");
+
+            if (/^\d{1,3}(\.\d{1,3}){3}$/.test(parsed.hostname))
+                linkSignals.push("Link uses an IP address");
+
+            if (/(bit\.ly|tinyurl\.com|t\.co|is\.gd)$/i.test(parsed.hostname))
+                linkSignals.push("URL shortener detected");
+
+        } catch {
+            linkSignals.push("URL format could not be checked");
+        }
+    }
+
+    // Permission analysis
+    const profiles = {
+        calculator: {core: [], optional: []},
+        camera: {core: ["Camera"], optional: ["Microphone"]},
+        maps: {core: ["Location"], optional: ["Camera"]},
+        messaging: {core: ["Contacts", "SMS"], optional: ["Microphone", "Camera", "Location"]},
+        social: {core: ["Camera"], optional: ["Microphone", "Location", "Contacts"]}
+    };
+
+    let permissionInfo = "";
+
+    if (selected.length > 0 && profiles[purpose]) {
+        const profile = profiles[purpose];
+
+        const relevant = selected.filter(p => profile.core.includes(p));
+        const optional = selected.filter(p => profile.optional.includes(p));
+        const review = selected.filter(p =>
+            !profile.core.includes(p) && !profile.optional.includes(p)
+        );
+
+        if (relevant.length)
+            permissionInfo += "Potentially relevant: " + relevant.join(", ") + "<br>";
+
+        if (optional.length)
+            permissionInfo += "Optional features: " + optional.join(", ") + "<br>";
+
+        if (review.length) {
+            permissionReview.push(...review);
+            permissionInfo += "Review carefully: " + review.join(", ") + "<br>";
+        }
+    } else if (selected.length > 0 && !purpose) {
+        permissionInfo = "Select an app purpose to review permissions.<br>";
+    }
+
+    const total = messageSignals.length +
+                  linkSignals.length +
+                  permissionReview.length;
+
+    let report = "<b>🧠 Combined Risk Report</b><br><br>";
+
+   
+let riskLevel = "LOW";
+
+if (total >= 4) {
+    riskLevel = "HIGH";
+} else if (total >= 2) {
+    riskLevel = "MEDIUM";
+}
+
+report += '<span class="risk-badge risk-' + riskLevel.toLowerCase() + '">RISK LEVEL: ' + riskLevel + '</span><br><br>';
+report += "<b>Message Signals</b><br>" +
+        (messageSignals.length ? messageSignals.join("<br>") : "No basic warning indicators found.") +
+        "<br><br>";
+
+    report += "<b>Link Signals</b><br>" +
+        (linkSignals.length ? linkSignals.join("<br>") : "No basic warning indicators found.") +
+        "<br><br>";
+
+    report += "<b>Permission Review</b><br>" +
+        (permissionInfo || "No permissions selected.") +
+        "<br>";
+
+    report += "<br><b>Indicators requiring review: " + total + "</b>";
+report += "<br><br><b>Smart Security Recommendations</b><br>";
+
+if (messageSignals.length > 0) {
+    report += "• Verify the sender through an official channel. Never share OTPs, PINs or passwords.<br>";
+}
+
+if (linkSignals.length > 0) {
+    report += "• Avoid opening suspicious links. Visit official websites by typing their address yourself.<br>";
+}
+
+if (selected.length > 0) {
+    report += "• Review whether each permission is necessary for the app's features. Remove unnecessary permissions.<br>";
+}
+
+if (total >= 4) {
+    report += "• Multiple warning indicators found. Verify independently before taking action.<br>";
+} else if (total === 0) {
+    report += "• No basic warning indicators found. This does not guarantee safety.<br>";
+}
+    report += "<br><br>This is a basic rule-based report, not proof of fraud or safety.";
+
+    showResult("combinedResult", report);
+}
+function resetAll() {
+    document.getElementById("message").value = "";
+    document.getElementById("url").value = "";
+    document.getElementById("appPurpose").value = "";
+
+    document.querySelectorAll(".perm").forEach(item => {
+        item.checked = false;
+    });
+
+    const results = [
+        "messageResult",
+        "linkResult",
+        "permissionResult",
+        "combinedResult"
+    ];
+
+    results.forEach(id => {
+        const box = document.getElementById(id);
+        box.innerHTML = "";
+        box.style.display = "none";
+    });
+}
+</script>
+</body>
+</html>
